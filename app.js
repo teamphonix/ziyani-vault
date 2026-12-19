@@ -475,7 +475,8 @@ function setView(view) {
     milestones: ["Execution tracker", "Milestones and Checklist"],
     classroom: ["Weekly learning", "Classroom"],
     academy: ["Expert training path", "Ziyani Academy"],
-    about: ["Brand doctrine", "About Ziyani"]
+    about: ["Brand doctrine", "About Ziyani"],
+    contracts: ["Company legal documents", "Contracts"]
   };
   document.querySelector("#section-kicker").textContent = titlesByView[view][0];
   document.querySelector("#section-title").textContent = titlesByView[view][1];
@@ -1108,10 +1109,12 @@ function bindLoginAndAudio() {
   const toggle = document.querySelector("#music-toggle");
   const audio = document.querySelector("#vault-audio");
 
-  if (sessionStorage.getItem("ziyaniVaultUnlockedV2") === "true") {
-    unlockVault();
-    playVaultAudio();
-  }
+  fetch("/api/login", { cache: "no-store" }).then(async (response) => {
+    if (response.ok && (await response.json()).ok) {
+      unlockVault();
+      playVaultAudio();
+    }
+  }).catch(() => {});
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -1246,3 +1249,4 @@ function init() {
 }
 
 init();
+
