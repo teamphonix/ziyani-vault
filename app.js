@@ -431,10 +431,7 @@ const milestones = [
   "Approve next zodiac design direction."
 ];
 
-const loginCredentials = {
-  name: "Jocelyn",
-  password: "Blaezi123!"
-};
+
 
 function getZodiac(sign) {
   return zodiacs.find((item) => item.sign === sign);
@@ -1073,7 +1070,7 @@ function saveState(key, value) {
 function unlockVault() {
   document.body.classList.remove("locked");
   document.body.classList.add("unlocked");
-  sessionStorage.setItem("ziyaniVaultUnlocked", "true");
+  sessionStorage.setItem("ziyaniVaultUnlockedV2", "true");
 }
 
 async function playVaultAudio() {
@@ -1111,24 +1108,38 @@ function bindLoginAndAudio() {
   const toggle = document.querySelector("#music-toggle");
   const audio = document.querySelector("#vault-audio");
 
-  if (sessionStorage.getItem("ziyaniVaultUnlocked") === "true") {
+  if (sessionStorage.getItem("ziyaniVaultUnlockedV2") === "true") {
     unlockVault();
     playVaultAudio();
   }
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const name = document.querySelector("#login-name").value.trim();
     const password = document.querySelector("#login-password").value;
-
-    if (name === loginCredentials.name && password === loginCredentials.password) {
-      error.textContent = "";
-      unlockVault();
-      playVaultAudio();
-      return;
+    const submit = form.querySelector('button[type="submit"]');
+    if (submit) submit.disabled = true;
+    error.textContent = "";
+    try {
+      const response = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, password })
+      });
+      if (response.ok && (await response.json()).ok) {
+        document.querySelector("#login-password").value = "";
+        unlockVault();
+        playVaultAudio();
+      } else if (response.status === 401 || response.status === 400) {
+        error.textContent = "That login does not match the vault.";
+      } else {
+        error.textContent = "Login is temporarily unavailable. Please try again.";
+      }
+    } catch {
+      error.textContent = "Login is temporarily unavailable. Please try again.";
+    } finally {
+      if (submit) submit.disabled = false;
     }
-
-    error.textContent = "That login does not match the vault.";
   });
 
   toggle.addEventListener("click", () => {
