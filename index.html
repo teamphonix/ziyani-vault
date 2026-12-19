@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ziyani Private Vault</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=contracts-1" />
   </head>
   <body class="locked">
     <section class="login-gate" id="login-gate" aria-label="Ziyani vault login">
@@ -48,6 +48,7 @@
           <button class="nav-link" data-view="designs">Designs</button>
           <button class="nav-link" data-view="candles">Candles 101</button>
           <button class="nav-link" data-view="milestones">Milestones</button>
+          <button class="nav-link" data-view="contracts">Contracts</button>
         </nav>
 
         <div class="side-note">
@@ -379,6 +380,43 @@
           </article>
         </section>
 
+        <section id="view-contracts" class="view">
+          <article class="panel contracts-intro">
+            <p class="eyebrow">Company records</p>
+            <h3>ZIYANI LLC · Legal Documents</h3>
+            <p>Original documents prepared September 24, 2026. Review the agreement and signing notes, or save a copy for your records. These copies are not represented as signed.</p>
+          </article>
+          <div class="contracts-grid">
+            <article class="panel contract-card">
+              <span class="contract-type">PDF · 24 pages</span>
+              <h3>Operating Agreement</h3>
+              <p>Complete LLC operating agreement, membership admission, founder contributions, intellectual property assignment and exhibits.</p>
+              <div class="contract-actions">
+                <a class="secondary-button" href="/api/contracts?doc=agreement-pdf" target="_blank" rel="noopener">Review PDF</a>
+                <a class="secondary-button" href="/api/contracts?doc=agreement-pdf&amp;download=1">Download PDF</a>
+              </div>
+            </article>
+            <article class="panel contract-card">
+              <span class="contract-type">DOCX · Editable</span>
+              <h3>Operating Agreement — Word</h3>
+              <p>Editable Word copy of the operating agreement. Review the identical document as a PDF or download the Word file to edit locally.</p>
+              <div class="contract-actions">
+                <a class="secondary-button" href="/api/contracts?doc=agreement-pdf" target="_blank" rel="noopener">Review PDF version</a>
+                <a class="secondary-button" href="/api/contracts?doc=agreement-word&amp;download=1">Download Word</a>
+              </div>
+            </article>
+            <article class="panel contract-card">
+              <span class="contract-type">PDF · Review and signing</span>
+              <h3>Attorney Review &amp; Signing Notes</h3>
+              <p>Companion notes outlining the items to review and complete before executing the operating agreement.</p>
+              <div class="contract-actions">
+                <a class="secondary-button" href="/api/contracts?doc=signing-notes" target="_blank" rel="noopener">Review PDF</a>
+                <a class="secondary-button" href="/api/contracts?doc=signing-notes&amp;download=1">Download PDF</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section id="view-milestones" class="view">
           <div class="grid two">
             <article class="panel">
@@ -417,6 +455,7 @@
     </button>
 
     <script src="./product-catalog.js"></script>
-    <script src="./app.js"></script>
+    <script src="./app.js?v=contracts-1"></script>
   </body>
 </html>
+
