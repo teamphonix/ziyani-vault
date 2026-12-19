@@ -1508,3 +1508,13 @@ input {
     min-width: 560px;
   }
 }
+
+
+/* Private legal documents */
+.contracts-intro { margin-bottom: 20px; }
+.contracts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.contract-card { display: flex; flex-direction: column; gap: 12px; }
+.contract-card h3, .contract-card p { margin: 0; }
+.contract-type { font-size: .75rem; color: var(--muted); letter-spacing: .07em; text-transform: uppercase; }
+.contract-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; }
+.contract-actions a { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; min-height: 40px; padding: 10px 14px; }
